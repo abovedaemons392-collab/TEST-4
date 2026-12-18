@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: Нарастание агрессии в 1930-е гг. | Актуализация знаний</title>
+<style>
+  :root{--acc:#5a2a1e;--gold:#c9a86a;--ok:#2e7d32;--bad:#c62828;--bg:#f4efe4;--card:#fdfbf6}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:#222;min-height:100vh;display:flex;flex-direction:column}
+  header{background:linear-gradient(135deg,#3a1f17,#5a2a1e);color:#f3efe6;padding:14px 18px;border-bottom:4px solid var(--gold);text-align:center}
+  header h1{font-size:1.2rem;letter-spacing:.5px}
+  header p{font-size:.82rem;opacity:.85;font-style:italic;margin-top:4px}
+  main{flex:1;display:flex;justify-content:center;padding:18px}
+  .card{background:var(--card);border:2px solid var(--gold);border-radius:10px;max-width:760px;width:100%;padding:22px 26px;box-shadow:0 3px 12px rgba(0,0,0,.15);align-self:flex-start}
+  .badge{display:inline-block;background:var(--acc);color:#fff;font-size:.72rem;border-radius:11px;padding:3px 12px;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
+  .qnum{font-size:.8rem;color:#888;margin-bottom:6px}
+  .qtext{font-size:1.05rem;font-weight:bold;color:var(--acc);margin-bottom:14px;line-height:1.45}
+  .prog{display:flex;gap:4px;margin-bottom:16px}
+  .prog i{flex:1;height:8px;border-radius:4px;background:#e2d9c6}
+  .prog i.cur{background:var(--gold)}
+  .prog i.ok{background:var(--ok)}
+  .prog i.bad{background:var(--bad)}
+  .opt{display:block;background:#fff;border:2px solid #d8cdb4;border-radius:8px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-size:.95rem;transition:.15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt input{margin-right:10px;transform:scale(1.15)}
+  .opt.dis{opacity:.75;cursor:default}
+  .btn{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:11px 26px;font-family:inherit;font-size:.95rem;cursor:pointer;margin-top:8px}
+  .btn:hover{background:#3a1710}
+  .btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc);margin-left:8px}
+  .fb{margin-top:14px;border-radius:8px;padding:12px 16px;font-size:.9rem;line-height:1.5}
+  .fb.ok{background:#e8f5e9;border-left:5px solid var(--ok)}
+  .fb.bad{background:#ffebee;border-left:5px solid var(--bad)}
+  .fb b.t{display:block;font-size:1rem;margin-bottom:4px}
+  .fb .ans{margin-top:6px;color:#555}
+  .score{text-align:center;padding:10px 0 18px}
+  .score .big{font-size:3rem;font-weight:bold;color:var(--acc)}
+  .score .grade{display:inline-block;font-size:1.3rem;font-weight:bold;color:#fff;border-radius:10px;padding:6px 22px;margin:8px 0}
+  .err{background:#fff;border:2px solid #e5c9c9;border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:.88rem;line-height:1.45}
+  .err b{color:var(--bad)}
+  .err .ca{color:var(--ok)}
+  h2.res{color:var(--acc);font-size:1.1rem;margin:14px 0 10px;border-bottom:2px solid var(--gold);padding-bottom:4px}
+  @media(max-width:560px){.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Актуализация знаний: «Нарастание агрессии в 1930-е гг.»</h1>
+  <p>Повторение § 8 перед изучением § 9 «Гражданская война в Испании» (10 класс, учебник Мединского В. Р., Чубарьяна А. О.)</p>
+</header>
+<main><div class="card" id="app"></div></main>
+
+<script>
+const Q=[
+ {type:'tf',text:'Приход нацистов к власти в Германии произошёл в 1933 г., когда Гитлер был назначен рейхсканцлером.',
+  correct:true,
+  ex:'30 января 1933 г. президент Гинденбург назначил Гитлера главой правительства. В течение 1933–1934 гг. нацисты установили тоталитарную диктатуру.'},
+ {type:'single',text:'Какое событие стало поводом для ограничения гражданских свобод и разгрома коммунистов в Германии в 1933 г.?',
+  opts:['«Пивной путч» в Мюнхене','Поджог Рейхстага','«Ночь длинных ножей»','Убийство Э. Рёма'],correct:1,
+  ex:'Поджог Рейхстага 27 февраля 1933 г. нацисты использовали как повод для принятия закона о чрезвычайных полномочиях и массовых арестов коммунистов.'},
+ {type:'single',text:'В каком году Германия вышла из Лиги Наций?',
+  opts:['1931','1933','1935','1936'],correct:1,
+  ex:'В 1933 г. Германия вышла из Лиги Наций, что стало первым шагом к пересмотру Версальской системы.'},
+ {type:'single',text:'Первым очагом войны в 1930-е гг. стало нападение в 1931–1932 гг.:',
+  opts:['Италии на Эфиопию','Германии на Польшу','Японии на Маньчжурию (Северо-Восточный Китай)','Италии на Албанию'],correct:2,
+  ex:'В 1931–1932 гг. Япония захватила Маньчжурию и создала марионеточное государство Маньчжоу-Го. Это был первый крупный акт агрессии в 1930-е гг.'},
+ {type:'tf',text:'В 1935 г. фашистская Италия напала на Абиссинию (Эфиопию) и к 1936 г. превратила её в свою колонию.',
+  correct:true,
+  ex:'Это был второй крупный очаг войны. Несмотря на формальные протесты, ведущие европейские державы не предприняли реальных мер для защиты суверенного государства.'},
+ {type:'single',text:'Как назывался военно-политический блок, заключённый в 1936–1937 гг. между Германией, Японией и Италией?',
+  opts:['Тройственный союз','Антикоминтерновский пакт','Стальной пакт','Ось Берлин — Рим — Токио (формально)'],correct:1,
+  ex:'Антикоминтерновский пакт (1936 г. — Германия и Япония, 1937 г. — присоединилась Италия) формально был направлен против Коминтерна и СССР, но фактически стал основой блока агрессоров.'},
+ {type:'single',text:'Как называлась расправа Гитлера в 1934 г. над руководством штурмовых отрядов (СА) во главе с Э. Рёмом?',
+  opts:['«Хрустальная ночь»','«Пивной путч»','«Ночь длинных ножей»','«Варфоломеевская ночь»'],correct:2,
+  ex:'В конце июня — начале июля 1934 г. отряды СС уничтожили около 1500 штурмовиков во главе с Рёмом. Это укрепило личную власть Гитлера.'},
+ {type:'tf',text:'Политика «умиротворения агрессора», проводившаяся Великобританией и Францией, была направлена на жёсткое противодействие росту германской военной мощи.',
+  correct:false,
+  ex:'Наоборот: политика умиротворения означала непротивление нарушениям Версальского договора и уступки агрессору. Многие западные политики надеялись направить германскую агрессию против СССР.'},
+ {type:'single',text:'Какое действие Германии в 1936 г. стало грубым нарушением Версальских соглашений, на которое Англия и Франция не решились ответить?',
+  opts:['Аншлюс Австрии','Ввод войск в демилитаризованную Рейнскую зону','Захват Судетской области','Нападение на Чехословакию'],correct:1,
+  ex:'В 1936 г. вермахт занял демилитаризованную Рейнскую зону. Гитлер позже признавался, что если бы Франция оказала сопротивление, немцам пришлось бы отступить — сил было недостаточно.'},
+ {type:'single',text:'Что из перечисленного НЕ относится к проявлениям агрессии в 1930-е гг. до начала гражданской войны в Испании (июль 1936 г.)?',
+  opts:['Захват Японией Маньчжурии','Нападение Италии на Эфиопию','Аншлюс Австрии','Ввод германских войск в Рейнскую зону'],correct:2,
+  ex:'Аншлюс (насильственное присоединение) Австрии произошёл позже — в марте 1938 г., уже после окончания гражданской войны в Испании и Мюнхенского сговора.'}
+];
+
+const app=document.getElementById('app');
+let cur=0,res=[];
+
+function render(){
+  const q=Q[cur];
+  app.innerHTML=`
+   <div class="prog">${Q.map((_,i)=>`<i class="${i<cur?(res[i]?'ok':'bad'):(i===cur?'cur':'')}"></i>`).join('')}</div>
+   <span class="badge">Вопрос ${cur+1} из ${Q.length}</span>
+   <div class="qtext">${q.text}</div>
+   <div id="body"></div>
+   <div id="fb"></div>
+   <button class="btn" id="check">Проверить</button>
+   <button class="btn sec" id="next" style="display:none">${cur<Q.length-1?'Следующий вопрос →':'К результатам →'}</button>`;
+  const body=document.getElementById('body');
+  if(q.type==='single'){
+    body.innerHTML=q.opts.map((o,i)=>`<label class="opt"><input type="radio" name="r" value="${i}">${o}</label>`).join('');
+  }else{
+    body.innerHTML=['Верно','Неверно'].map((o,i)=>`<label class="opt"><input type="radio" name="r" value="${i}">${o}</label>`).join('');
+  }
+  document.getElementById('check').onclick=check;
+  document.getElementById('next').onclick=()=>{cur<Q.length-1?(cur++,render()):showRes();};
+}
+
+function check(){
+  const q=Q[cur];
+  const sel=document.querySelector('input[name=r]:checked');
+  if(!sel){
+    document.getElementById('fb').innerHTML=`<div class="fb bad"><b class="t">Внимание</b>Выберите один из вариантов ответа.</div>`;
+    return;
+  }
+  let ok;
+  if(q.type==='single'){
+    ok=(+sel.value===q.correct);
+  }else{
+    ok=((sel.value==='0')===q.correct);
+  }
+  res.push(ok);
+  document.querySelectorAll('#body input').forEach(e=>e.disabled=true);
+  const user=q.type==='single'?q.opts[+sel.value]:(sel.value==='0'?'Верно':'Неверно');
+  const corr=q.type==='single'?q.opts[q.correct]:(q.correct?'Верно':'Неверно');
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">
+    <b class="t">${ok?'✔ Верно!':'✘ Неверно.'}</b>${q.ex}
+    ${ok?'':`<div class="ans"><b>Ваш ответ:</b> ${user}<br><b>Правильный ответ:</b> ${corr}</div>`}</div>`;
+  document.getElementById('check').style.display='none';
+  document.getElementById('next').style.display='';
+  document.querySelector('.prog').children[cur].className=ok?'ok':'bad';
+}
+
+function showRes(){
+  const sc=res.filter(Boolean).length,pct=Math.round(sc/Q.length*100);
+  const g=sc>=9?['5','#2e7d32']:sc>=7?['4','#558b2f']:sc>=5?['3','#ef6c00']:['Нужно повторить § 8','#c62828'];
+  const errs=Q.map((q,i)=>res[i]?null:{i,q}).filter(Boolean);
+  app.innerHTML=`<div class="prog">${res.map(r=>`<i class="${r?'ok':'bad'}"></i>`).join('')}</div>
+   <div class="score"><div class="big">${sc} / ${Q.length}</div><div>выполнено ${pct}%</div>
+   <div class="grade" style="background:${g[1]}">${g[0]}</div></div>
+   ${errs.length?`<h2 class="res">📚 Работа над ошибками</h2>`+errs.map(e=>`<div class="err"><b>Вопрос ${e.i+1}.</b> ${e.q.text}<br><span class="ca">✔ ${e.q.type==='single'?e.q.opts[e.q.correct]:(e.q.correct?'Верно':'Неверно')}</span><br><i>${e.q.ex}</i></div>`).join(''):`<h2 class="res">🎉 Отлично! Материал § 8 усвоен.</h2>`}
+   <div style="text-align:center;margin-top:16px"><button class="btn" onclick="cur=0;res=[];render();">Пройти тест заново</button></div>
+   <p style="text-align:center;margin-top:14px;font-style:italic;color:#666;font-size:.9rem">Теперь мы готовы перейти к теме урока — <b>гражданской войне в Испании (1936–1939)</b> как первому прямому столкновению сил фашизма и демократии.</p>`;
+}
+render();
+</script>
+</body>
+</html>
